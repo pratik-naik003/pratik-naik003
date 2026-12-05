@@ -23,3 +23,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Fixed multi-user pipeline run handling in the Pipelines SDK, and contributed Go fixes and unit tests to Trainer and Spark Operator.
 
 ### Kubescape (CNCF Open Source Contributor, Oct 2026 - Present)
+- Contributed 54 merged pull requests in Go across kubescape, node-agent, and operator.
