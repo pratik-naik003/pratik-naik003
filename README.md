@@ -17,3 +17,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 ## Open Source Experience
 
 ### Kubeflow (Member and Reviewer, Jul 2026 - Present)
+- Contributed 76 merged pull requests across 10 Kubeflow repositories while actively reviewing community PRs.
