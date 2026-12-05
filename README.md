@@ -11,3 +11,4 @@ I work mostly on Kubernetes, CNCF projects, cloud-native AI infrastructure, and 
 
 ## Education
 
+**Walchand College of Engineering, Sangli** (2024 - 2028)
