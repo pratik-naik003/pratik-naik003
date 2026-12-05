@@ -42,3 +42,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Combined Sarvam 30B and Qwen3-235B with facial emotion detection (OpenCV, DeepFace) for personalized, context-aware support.
 
 ### AgriSense
+*Next.js, FastAPI, Python, IoT, Open-Source LLMs*
