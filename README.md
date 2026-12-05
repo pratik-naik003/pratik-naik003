@@ -1,3 +1,4 @@
 # Pratik Naik
 
 Hi, I am Pratik Naik, an open-source contributor and AI/ML engineering student from India.
+I work mostly on Kubernetes, CNCF projects, cloud-native AI infrastructure, and backend systems.
