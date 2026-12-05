@@ -56,3 +56,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ## Achievements
 
+- **Winner**, RIT Hackathon 2026 - Built CivicEase, an end-to-end civic issue reporting system.
