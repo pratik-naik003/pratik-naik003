@@ -8,3 +8,6 @@ I work mostly on Kubernetes, CNCF projects, cloud-native AI infrastructure, and 
 - Member and Reviewer at Kubeflow (CNCF).
 - Active contributor across Kubeflow, Kubescape, Project HAMi, and SGLang.
 - Interested in Kubernetes operators, AI agents, MLOps tooling, and distributed systems.
+
+## Education
+
