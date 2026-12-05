@@ -53,3 +53,6 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - **Backend and Frontend:** FastAPI, Node.js, Express.js, Pydantic, Next.js, React.js, HTML, CSS, PostgreSQL
 - **AI, ML, and Agents:** TensorFlow, Keras, LangGraph, LangChain, Langfuse, Scikit-Learn, NumPy, Pandas, OpenCV, LiveKit
 - **Core CS:** Data Structures and Algorithms (DSA), Object-Oriented Programming (OOP), DBMS, Computer Networks
+
+## Achievements
+
