@@ -28,3 +28,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Fixed vulnerability severity filtering in Kubescape CLI and added Go unit tests for security policy checks, scan reports, and Node Agent monitoring.
 
 ### Project HAMi (CNCF Open Source Contributor, Nov 2026 - Present)
+- Contributed 5 merged PRs in Go to Project HAMi for sharing GPUs across Kubernetes workloads.
