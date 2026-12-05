@@ -63,3 +63,6 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - **Finalist**, Y Combinator x CrustData ContextCon Hackathon (Top 300 participants across India).
 - **Finalist**, TechSprint Hackathon (Top 30 / 250+ teams) and DY Patil Pune Hackathon (Top 10 / 100+ teams).
 - **600+ DSA Problems** solved across LeetCode and CodeChef.
+
+## Contact
+
