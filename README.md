@@ -12,3 +12,4 @@ I work mostly on Kubernetes, CNCF projects, cloud-native AI infrastructure, and 
 ## Education
 
 **Walchand College of Engineering, Sangli** (2024 - 2028)
+B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
