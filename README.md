@@ -66,3 +66,5 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ## Contact
 
+- Email: p0241naik@gmail.com
+- GitHub: https://github.com/pratik-naik003
