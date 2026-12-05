@@ -21,3 +21,5 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Built and onboarded the Kubeflow Pipelines client and tools in Kubeflow MCP Server (47 merged PRs), enabling AI agents to create ML pipelines and manage experiments.
 - Added per-step CPU, memory, and GPU resource limits along with Playwright UI CI checks in Kale (10 merged PRs).
 - Fixed multi-user pipeline run handling in the Pipelines SDK, and contributed Go fixes and unit tests to Trainer and Spark Operator.
+
+### Kubescape (CNCF Open Source Contributor, Oct 2026 - Present)
