@@ -60,3 +60,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - **Winner**, MIT ADT AI Grand Challenge 2026 - Built AgriSense, an AI-based low-cost irrigation system.
 - **2nd Place**, Agentic AI Contest (NICE Systems).
 - **3rd Place**, WCE Hackathon 2026 (1700+ participants) - Built ManahArogya, a full-stack AI platform.
+- **Finalist**, Y Combinator x CrustData ContextCon Hackathon (Top 300 participants across India).
