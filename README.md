@@ -24,3 +24,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ### Kubescape (CNCF Open Source Contributor, Oct 2026 - Present)
 - Contributed 54 merged pull requests in Go across kubescape, node-agent, and operator.
+- Fixed stability bugs in Kubescape Operator (8 PRs) to prevent crashes, resource leaks, and stuck background tasks.
