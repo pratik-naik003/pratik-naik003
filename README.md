@@ -44,3 +44,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 ### AgriSense
 *Next.js, FastAPI, Python, IoT, Open-Source LLMs*
 - Built a low-cost IoT smart farming platform that reads live field sensors and automates irrigation using dynamic thresholds.
+- Added a voice-enabled AI assistant giving farmers real-time guidance on watering schedules, fertilizers, crop health, and pest control.
