@@ -37,3 +37,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 ## Projects
 
 ### ManahArogya
+*Next.js, FastAPI, LangGraph, LiveKit, PostgreSQL*
