@@ -39,3 +39,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 ### ManahArogya
 *Next.js, FastAPI, LangGraph, LiveKit, PostgreSQL*
 - Built a multi-agent AI mental wellness platform with a real-time voice assistant using LiveKit and Sarvam AI (Bulbul v3 TTS, Saaras v3 STT).
+- Combined Sarvam 30B and Qwen3-235B with facial emotion detection (OpenCV, DeepFace) for personalized, context-aware support.
