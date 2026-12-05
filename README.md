@@ -26,3 +26,5 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Contributed 54 merged pull requests in Go across kubescape, node-agent, and operator.
 - Fixed stability bugs in Kubescape Operator (8 PRs) to prevent crashes, resource leaks, and stuck background tasks.
 - Fixed vulnerability severity filtering in Kubescape CLI and added Go unit tests for security policy checks, scan reports, and Node Agent monitoring.
+
+### Project HAMi (CNCF Open Source Contributor, Nov 2026 - Present)
