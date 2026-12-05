@@ -61,3 +61,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - **2nd Place**, Agentic AI Contest (NICE Systems).
 - **3rd Place**, WCE Hackathon 2026 (1700+ participants) - Built ManahArogya, a full-stack AI platform.
 - **Finalist**, Y Combinator x CrustData ContextCon Hackathon (Top 300 participants across India).
+- **Finalist**, TechSprint Hackathon (Top 30 / 250+ teams) and DY Patil Pune Hackathon (Top 10 / 100+ teams).
