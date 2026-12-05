@@ -48,3 +48,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ## Technical Skills
 
+- **Languages:** Python, Go, C++, C, JavaScript, SQL
