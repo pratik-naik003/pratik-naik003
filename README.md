@@ -32,3 +32,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 - Fixed broken tests and added unit test coverage across 5 GPU hardware plugins.
 
 ### SGLang (Open Source Contributor, Nov 2026)
+- Added Python unit tests for Mistral model weight loading in the SGLang LLM serving engine.
