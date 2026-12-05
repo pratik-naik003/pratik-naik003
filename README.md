@@ -16,3 +16,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ## Open Source Experience
 
+### Kubeflow (Member and Reviewer, Jul 2026 - Present)
