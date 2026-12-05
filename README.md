@@ -18,3 +18,4 @@ B.Tech in Artificial Intelligence and Machine Learning | CGPA: 7.91
 
 ### Kubeflow (Member and Reviewer, Jul 2026 - Present)
 - Contributed 76 merged pull requests across 10 Kubeflow repositories while actively reviewing community PRs.
+- Built and onboarded the Kubeflow Pipelines client and tools in Kubeflow MCP Server (47 merged PRs), enabling AI agents to create ML pipelines and manage experiments.
