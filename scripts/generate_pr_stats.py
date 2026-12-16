@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an animated GitHub Dark SVG dashboard of open-source PR contributions."""
+"""Generate a minimal monochrome black-and-white animated SVG of open-source PR contributions."""
 
 from __future__ import annotations
 
@@ -106,65 +106,58 @@ def render_svg(
 
     width = 860
     pad_x = 28
-    col_gap = 20
+    col_gap = 18
     cols = 2
-    col_w = (width - pad_x * 2 - col_gap) // cols  # 392px each
+    col_w = (width - pad_x * 2 - col_gap) // cols  # 393px each
 
-    header_h = 68
     kpi_y = 74
-    kpi_h = 74
-    section_title_y = 178
-    grid_start_y = 194
-    row_h = 56
+    kpi_h = 72
+    section_title_y = 176
+    grid_start_y = 192
+    row_h = 54
     row_gap = 10
 
     num_rows = max(1, math.ceil(repo_count / cols))
     grid_h = num_rows * row_h + max(0, num_rows - 1) * row_gap
     footer_y = grid_start_y + grid_h + 26
-    height = footer_y + 22
+    height = footer_y + 24
 
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
-    # Build KPI cards (3 equal columns)
+    # 3 equal monochrome KPI cards
     kpi_gap = 14
     kpi_w = (width - pad_x * 2 - kpi_gap * 2) // 3  # 258px each
     kpi_x0 = pad_x
     kpi_x1 = pad_x + kpi_w + kpi_gap
     kpi_x2 = pad_x + (kpi_w + kpi_gap) * 2
 
-    # Build repository cards
     repo_cards: list[str] = []
-    bar_max_w = col_w - 28  # inner padding 14px left/right
+    bar_max_w = col_w - 28
 
     for idx, (full_name, merged_cnt) in enumerate(repos):
         col = idx % cols
         row = idx // cols
         x = pad_x + col * (col_w + col_gap)
         y = grid_start_y + row * (row_h + row_gap)
-        delay_ms = 120 + idx * 45
+        delay_ms = 100 + idx * 40
 
         open_cnt = open_by_repo.get(full_name, 0)
-        if "/" in full_name:
-            owner, name = full_name.split("/", 1)
-        else:
-            owner, name = "", full_name
+        owner = full_name.split("/", 1)[0] if "/" in full_name else ""
 
-        # Leave room for badges on the right
-        max_chars = 26 if open_cnt > 0 else 33
+        max_chars = 25 if open_cnt > 0 else 33
         display_full = truncate_text(full_name, max_chars)
         if "/" in display_full and owner:
             d_owner, d_name = display_full.split("/", 1)
             repo_label = (
-                f'<tspan fill="#8b949e">{html.escape(d_owner)}/</tspan>'
-                f'<tspan fill="#e6edf3" font-weight="600">{html.escape(d_name)}</tspan>'
+                f'<tspan fill="#737373">{html.escape(d_owner)}/</tspan>'
+                f'<tspan fill="#fafafa" font-weight="600">{html.escape(d_name)}</tspan>'
             )
         else:
-            repo_label = f'<tspan fill="#e6edf3" font-weight="600">{html.escape(display_full)}</tspan>'
+            repo_label = f'<tspan fill="#fafafa" font-weight="600">{html.escape(display_full)}</tspan>'
 
         ratio = merged_cnt / max_merged if max_merged > 0 else 0
-        bar_w = max(14, int(round(bar_max_w * ratio)))
+        bar_w = max(10, int(round(bar_max_w * ratio)))
 
-        # Merged count pill
         merged_text = f"{merged_cnt} merged"
         merged_pill_w = max(62, len(merged_text) * 6 + 16)
         merged_pill_x = x + col_w - 14 - merged_pill_w
@@ -175,22 +168,22 @@ def render_svg(
             open_pill_w = max(50, len(open_text) * 6 + 14)
             open_pill_x = merged_pill_x - open_pill_w - 6
             open_badge_svg = (
-                f'<rect x="{open_pill_x}" y="{y + 10}" width="{open_pill_w}" height="18" rx="9" '
-                f'fill="#238636" fill-opacity="0.18" stroke="#3fb950" stroke-opacity="0.45" stroke-width="1"/>'
+                f'<rect x="{open_pill_x}" y="{y + 10}" width="{open_pill_w}" height="18" rx="4" '
+                f'fill="#141414" stroke="#333333" stroke-width="1"/>'
                 f'<text x="{open_pill_x + open_pill_w / 2:.1f}" y="{y + 22.5}" text-anchor="middle" '
                 f'class="badge-open">{html.escape(open_text)}</text>'
             )
 
         card = f"""
   <g class="repo-card" style="animation-delay: {delay_ms}ms">
-    <rect x="{x}" y="{y}" width="{col_w}" height="{row_h}" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="{x}" y="{y}" width="{col_w}" height="{row_h}" rx="8" fill="#111111" stroke="#262626" stroke-width="1"/>
     <text x="{x + 14}" y="{y + 23}" class="repo-name">{repo_label}</text>
     {open_badge_svg}
-    <rect x="{merged_pill_x}" y="{y + 10}" width="{merged_pill_w}" height="18" rx="9" fill="#8957e5" fill-opacity="0.2" stroke="#a371f7" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="{merged_pill_x}" y="{y + 10}" width="{merged_pill_w}" height="18" rx="4" fill="#1c1c1c" stroke="#404040" stroke-width="1"/>
     <text x="{merged_pill_x + merged_pill_w / 2:.1f}" y="{y + 22.5}" text-anchor="middle" class="badge-merged">{html.escape(merged_text)}</text>
-    <rect x="{x + 14}" y="{y + 37}" width="{bar_max_w}" height="7" rx="3.5" fill="#21262d"/>
-    <g transform="translate({x + 14}, {y + 37})">
-      <rect class="bar-fill" style="animation-delay: {delay_ms + 120}ms" x="0" y="0" width="{bar_w}" height="7" rx="3.5" fill="url(#barGrad)"/>
+    <rect x="{x + 14}" y="{y + 36}" width="{bar_max_w}" height="5" rx="2.5" fill="#222222"/>
+    <g transform="translate({x + 14}, {y + 36})">
+      <rect class="bar-fill" style="animation-delay: {delay_ms + 100}ms" x="0" y="0" width="{bar_w}" height="5" rx="2.5" fill="#e5e5e5"/>
     </g>
   </g>"""
         repo_cards.append(card)
@@ -198,40 +191,20 @@ def render_svg(
     repo_cards_svg = "\n".join(repo_cards)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Open Source Contributions for {html.escape(username)}">
-  <defs>
-    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8957e5"/>
-      <stop offset="50%" stop-color="#58a6ff"/>
-      <stop offset="100%" stop-color="#3fb950"/>
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8957e5"/>
-      <stop offset="60%" stop-color="#a371f7"/>
-      <stop offset="100%" stop-color="#58a6ff"/>
-    </linearGradient>
-    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14"/>
-    </clipPath>
-  </defs>
-
   <style>
-    .title {{ font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }}
-    .subtitle {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }}
-    .section-hdr {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }}
-    .kpi-label {{ font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }}
-    .kpi-val {{ font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .title {{ font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; letter-spacing: -0.2px; }}
+    .subtitle {{ font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #737373; }}
+    .section-hdr {{ font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #737373; letter-spacing: 0.8px; }}
+    .kpi-label {{ font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #737373; letter-spacing: 0.5px; }}
+    .kpi-val {{ font: 700 26px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
+    .kpi-val-muted {{ font: 700 26px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d4d4d4; }}
     .repo-name {{ font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
-    .badge-merged {{ font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #d2a8ff; }}
-    .badge-open {{ font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #56d364; }}
-    .footer {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7681; }}
+    .badge-merged {{ font: 600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f5f5f5; }}
+    .badge-open {{ font: 500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a3a3a3; }}
+    .footer {{ font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #525252; }}
 
     @keyframes fadeUp {{
-      from {{ opacity: 0; transform: translateY(6px); }}
+      from {{ opacity: 0; transform: translateY(5px); }}
       to {{ opacity: 1; transform: translateY(0); }}
     }}
     @keyframes growBar {{
@@ -239,81 +212,67 @@ def render_svg(
       to {{ transform: scaleX(1); }}
     }}
     @keyframes pulseRing {{
-      0% {{ opacity: 0.75; transform: scale(1); }}
+      0% {{ opacity: 0.65; transform: scale(1); }}
       70% {{ opacity: 0; transform: scale(2.2); }}
       100% {{ opacity: 0; transform: scale(2.2); }}
     }}
-    @keyframes sweep {{
-      0% {{ transform: translateX(-220px); }}
-      100% {{ transform: translateX({width + 220}px); }}
-    }}
 
-    .kpi-card {{ opacity: 0; animation: fadeUp 0.55s ease-out forwards; }}
-    .repo-card {{ opacity: 0; animation: fadeUp 0.5s ease-out forwards; }}
-    .bar-fill {{ transform: scaleX(0); transform-origin: 0 0; animation: growBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
-    .pulse-ring {{ transform-box: fill-box; transform-origin: center; animation: pulseRing 2.2s ease-out infinite; }}
-    .accent-sweep {{ animation: sweep 4.5s ease-in-out infinite; }}
+    .kpi-card {{ opacity: 0; animation: fadeUp 0.45s ease-out forwards; }}
+    .repo-card {{ opacity: 0; animation: fadeUp 0.45s ease-out forwards; }}
+    .bar-fill {{ transform: scaleX(0); transform-origin: 0 0; animation: growBar 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
+    .pulse-ring {{ transform-box: fill-box; transform-origin: center; animation: pulseRing 2.4s ease-out infinite; }}
   </style>
 
   <!-- Outer Card -->
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-
-  <!-- Top Accent Line with subtle shimmer -->
-  <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="{width}" height="3" fill="url(#topAccent)"/>
-    <rect class="accent-sweep" x="0" y="0" width="180" height="3" fill="url(#shimmerGrad)"/>
-  </g>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="#0a0a0a" stroke="#262626" stroke-width="1"/>
 
   <!-- Header -->
   <g>
-    <!-- Git Merge Icon -->
-    <g transform="translate({pad_x}, 24)" fill="none" stroke="#a371f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="5" cy="4.5" r="2.5"/>
-      <circle cx="5" cy="17.5" r="2.5"/>
-      <circle cx="16" cy="14.5" r="2.5"/>
-      <path d="M5 7v8"/>
-      <path d="M5 7c0 4 3 7.5 8.5 7.5"/>
+    <!-- Monochrome Git Merge Icon -->
+    <g transform="translate({pad_x}, 23)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="4.5" r="2.3"/>
+      <circle cx="5" cy="17.5" r="2.3"/>
+      <circle cx="15.5" cy="14.5" r="2.3"/>
+      <path d="M5 6.8v8.4"/>
+      <path d="M5 7c0 4 2.8 7.5 8.2 7.5"/>
     </g>
-    <text x="{pad_x + 28}" y="40" class="title">Open Source PR Contributions</text>
-    <text x="{pad_x + 28}" y="56" class="subtitle">@{html.escape(username)} · Live stats across external repositories</text>
+    <text x="{pad_x + 26}" y="39" class="title">Open Source PR Contributions</text>
+    <text x="{pad_x + 26}" y="55" class="subtitle">@{html.escape(username)} · external repositories</text>
 
-    <!-- Live badge -->
-    <circle cx="{width - pad_x - 148}" cy="35" r="4" fill="#3fb950" class="pulse-ring"/>
-    <circle cx="{width - pad_x - 148}" cy="35" r="3.5" fill="#3fb950"/>
-    <text x="{width - pad_x}" y="39" text-anchor="end" class="subtitle">Updated {updated_str}</text>
+    <!-- Monochrome live indicator -->
+    <circle cx="{width - pad_x - 168}" cy="35" r="3.5" fill="#ffffff" class="pulse-ring"/>
+    <circle cx="{width - pad_x - 168}" cy="35" r="3" fill="#ffffff"/>
+    <text x="{width - pad_x}" y="39" text-anchor="end" class="subtitle">updated {updated_str}</text>
   </g>
 
   <!-- KPI Row -->
-  <g class="kpi-card" style="animation-delay: 40ms">
-    <rect x="{kpi_x0}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-    <rect x="{kpi_x0}" y="{kpi_y}" width="4" height="{kpi_h}" rx="2" fill="#a371f7"/>
-    <text x="{kpi_x0 + 18}" y="{kpi_y + 24}" class="kpi-label">TOTAL MERGED PRs</text>
-    <text x="{kpi_x0 + 18}" y="{kpi_y + 56}" class="kpi-val" fill="#d2a8ff">{total_merged}</text>
+  <g class="kpi-card" style="animation-delay: 30ms">
+    <rect x="{kpi_x0}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="8" fill="#111111" stroke="#262626" stroke-width="1"/>
+    <text x="{kpi_x0 + 16}" y="{kpi_y + 24}" class="kpi-label">MERGED PRs</text>
+    <text x="{kpi_x0 + 16}" y="{kpi_y + 55}" class="kpi-val">{total_merged}</text>
   </g>
 
-  <g class="kpi-card" style="animation-delay: 100ms">
-    <rect x="{kpi_x1}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-    <rect x="{kpi_x1}" y="{kpi_y}" width="4" height="{kpi_h}" rx="2" fill="#3fb950"/>
-    <text x="{kpi_x1 + 18}" y="{kpi_y + 24}" class="kpi-label">CURRENTLY OPEN PRs</text>
-    <text x="{kpi_x1 + 18}" y="{kpi_y + 56}" class="kpi-val" fill="#56d364">{total_open}</text>
+  <g class="kpi-card" style="animation-delay: 80ms">
+    <rect x="{kpi_x1}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="8" fill="#111111" stroke="#262626" stroke-width="1"/>
+    <text x="{kpi_x1 + 16}" y="{kpi_y + 24}" class="kpi-label">OPEN PRs</text>
+    <text x="{kpi_x1 + 16}" y="{kpi_y + 55}" class="kpi-val-muted">{total_open}</text>
   </g>
 
-  <g class="kpi-card" style="animation-delay: 160ms">
-    <rect x="{kpi_x2}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-    <rect x="{kpi_x2}" y="{kpi_y}" width="4" height="{kpi_h}" rx="2" fill="#58a6ff"/>
-    <text x="{kpi_x2 + 18}" y="{kpi_y + 24}" class="kpi-label">REPOSITORIES (MERGED)</text>
-    <text x="{kpi_x2 + 18}" y="{kpi_y + 56}" class="kpi-val" fill="#79c0ff">{repo_count}</text>
+  <g class="kpi-card" style="animation-delay: 130ms">
+    <rect x="{kpi_x2}" y="{kpi_y}" width="{kpi_w}" height="{kpi_h}" rx="8" fill="#111111" stroke="#262626" stroke-width="1"/>
+    <text x="{kpi_x2 + 16}" y="{kpi_y + 24}" class="kpi-label">REPOSITORIES</text>
+    <text x="{kpi_x2 + 16}" y="{kpi_y + 55}" class="kpi-val-muted">{repo_count}</text>
   </g>
 
   <!-- Repo Breakdown Title -->
-  <text x="{pad_x}" y="{section_title_y}" class="section-hdr">MERGED PRs BY REPOSITORY</text>
-  <line x1="{pad_x + 178}" y1="{section_title_y - 4}" x2="{width - pad_x}" y2="{section_title_y - 4}" stroke="#21262d" stroke-width="1"/>
+  <text x="{pad_x}" y="{section_title_y}" class="section-hdr">BY REPOSITORY</text>
+  <line x1="{pad_x + 106}" y1="{section_title_y - 4}" x2="{width - pad_x}" y2="{section_title_y - 4}" stroke="#222222" stroke-width="1"/>
 
   <!-- Repository Cards Grid -->
 {repo_cards_svg}
 
   <!-- Footer -->
-  <text x="{pad_x}" y="{footer_y}" class="footer">Auto-updated via GitHub Actions · {total_open} open PRs active across {open_repos_count} repositories</text>
+  <text x="{pad_x}" y="{footer_y}" class="footer">auto-updated via github actions · {total_open} open PRs across {open_repos_count} repositories</text>
 </svg>
 """
     return svg
