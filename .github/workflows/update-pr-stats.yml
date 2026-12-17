@@ -2,7 +2,7 @@ name: Update Open Source PR Stats
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
