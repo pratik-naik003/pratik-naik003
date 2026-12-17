@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">151 merged  /  31 open  /  51 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">154 merged  /  29 open  /  51 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#2e2e2e" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -61,16 +61,16 @@
     <line x1="28" y1="228" x2="752" y2="228" stroke="#1f1f1f" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 160ms">
-    <text x="28" y="250" class="repo"><tspan fill="#888888">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">operator</tspan></text>
-    <text x="572" y="250" text-anchor="end" class="num-merged">8</text>
+    <text x="28" y="250" class="repo"><tspan fill="#888888">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">HAMi</tspan></text>
+    <text x="572" y="250" text-anchor="end" class="num-merged">10</text>
     <text x="657" y="250" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="250" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="262" x2="752" y2="262" stroke="#1f1f1f" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 190ms">
-    <text x="28" y="284" class="repo"><tspan fill="#888888">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">HAMi</tspan></text>
-    <text x="572" y="284" text-anchor="end" class="num-merged">7</text>
-    <text x="657" y="284" text-anchor="end" class="num-sub">3</text>
+    <text x="28" y="284" class="repo"><tspan fill="#888888">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">operator</tspan></text>
+    <text x="572" y="284" text-anchor="end" class="num-merged">8</text>
+    <text x="657" y="284" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="284" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="296" x2="752" y2="296" stroke="#1f1f1f" stroke-width="1"/>
   </g>
@@ -112,7 +112,7 @@
   <g class="row" style="animation-delay: 370ms">
     <text x="28" y="488" class="repo"><tspan fill="#888888">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">HAMi-core</tspan></text>
     <text x="572" y="488" text-anchor="end" class="num-merged">2</text>
-    <text x="657" y="488" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="488" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="488" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="500" x2="752" y2="500" stroke="#1f1f1f" stroke-width="1"/>
   </g>
