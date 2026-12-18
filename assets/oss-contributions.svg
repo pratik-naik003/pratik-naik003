@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">161 merged  /  31 open  /  51 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">162 merged  /  30 open  /  51 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#2e2e2e" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -48,8 +48,8 @@
   </g>
   <g class="row" style="animation-delay: 100ms">
     <text x="28" y="182" class="repo"><tspan fill="#888888">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">node-agent</tspan></text>
-    <text x="572" y="182" text-anchor="end" class="num-merged">18</text>
-    <text x="657" y="182" text-anchor="end" class="num-sub">4</text>
+    <text x="572" y="182" text-anchor="end" class="num-merged">19</text>
+    <text x="657" y="182" text-anchor="end" class="num-sub">3</text>
     <text x="752" y="182" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="194" x2="752" y2="194" stroke="#1f1f1f" stroke-width="1"/>
   </g>
