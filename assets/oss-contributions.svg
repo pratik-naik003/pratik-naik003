@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">159 merged  /  27 open  /  51 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">159 merged  /  28 open  /  51 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#2e2e2e" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -84,7 +84,7 @@
   <g class="row" style="animation-delay: 250ms">
     <text x="28" y="352" class="repo"><tspan fill="#888888">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mcp-apache-spark-history-server</tspan></text>
     <text x="572" y="352" text-anchor="end" class="num-merged">5</text>
-    <text x="657" y="352" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="352" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="352" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="364" x2="752" y2="364" stroke="#1f1f1f" stroke-width="1"/>
   </g>
