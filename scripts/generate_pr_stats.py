@@ -94,7 +94,7 @@ def render_svg(
     open_by_repo: Counter[str],
     reviewed_by_repo: Counter[str],
 ) -> str:
-    all_repos = set(merged_by_repo.keys()) | set(reviewed_by_repo.keys())
+    all_repos = set(merged_by_repo.keys()) | set(reviewed_by_repo.keys()) | set(open_by_repo.keys())
     repos = sorted(
         all_repos,
         key=lambda r: (
@@ -238,7 +238,7 @@ def main() -> int:
 
     print(
         f"Generated {OUTPUT_PATH}: {total_merged} merged, {total_open} open, "
-        f"{total_reviewed} reviewed across {len(set(merged_by_repo) | set(reviewed_by_repo))} repos."
+        f"{total_reviewed} reviewed across {len(set(merged_by_repo) | set(reviewed_by_repo) | set(open_by_repo))} repos."
     )
     return 0
 
