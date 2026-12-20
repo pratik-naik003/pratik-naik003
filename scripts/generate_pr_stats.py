@@ -140,7 +140,7 @@ def render_svg(
         if "/" in full_name:
             owner, name = full_name.split("/", 1)
             repo_label = (
-                f'<tspan fill="#888888">{html.escape(owner)}/</tspan>'
+                f'<tspan fill="#ffffff">{html.escape(owner)}/</tspan>'
                 f'<tspan fill="#ffffff" font-weight="500">{html.escape(name)}</tspan>'
             )
         else:
@@ -174,13 +174,13 @@ def render_svg(
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Open Source Pull Requests for {html.escape(username)}">
   <style>
     .title {{ font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .summary {{ font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d4d4d4; }}
-    .col-hdr {{ font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #737373; letter-spacing: 0.8px; }}
+    .summary {{ font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
+    .col-hdr {{ font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; letter-spacing: 0.8px; }}
     .repo {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
     .num-merged {{ font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .num-sub {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a3a3a3; }}
-    .num-zero {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #404040; }}
-    .footer {{ font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #525252; }}
+    .num-sub {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
+    .num-zero {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
+    .footer {{ font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
 
     @keyframes fadeIn {{
       from {{ opacity: 0; }}
