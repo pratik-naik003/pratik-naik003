@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="714" viewBox="0 0 780 714" role="img" aria-label="Open Source Pull Requests for pratik-naik003">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="952" viewBox="0 0 780 952" role="img" aria-label="Open Source Pull Requests for pratik-naik003">
   <style>
     .title { font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
     .summary { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
@@ -17,7 +17,7 @@
   </style>
 
   <!-- Simple Line Box (no fill) -->
-  <rect x="0.5" y="0.5" width="779" height="713" fill="none" stroke="#484f58" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="779" height="951" fill="none" stroke="#484f58" stroke-width="1"/>
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
@@ -149,10 +149,59 @@
     <text x="572" y="658" text-anchor="end" class="num-merged">1</text>
     <text x="657" y="658" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="658" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="670" x2="752" y2="670" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 550ms">
+    <text x="28" y="692" class="repo"><tspan fill="#ffffff">meshery/</tspan><tspan fill="#ffffff" font-weight="500">meshery</tspan></text>
+    <text x="572" y="692" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="692" text-anchor="end" class="num-sub">2</text>
+    <text x="752" y="692" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="704" x2="752" y2="704" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 580ms">
+    <text x="28" y="726" class="repo"><tspan fill="#ffffff">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">website</tspan></text>
+    <text x="572" y="726" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="726" text-anchor="end" class="num-sub">2</text>
+    <text x="752" y="726" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="738" x2="752" y2="738" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 610ms">
+    <text x="28" y="760" class="repo"><tspan fill="#ffffff">deepchem/</tspan><tspan fill="#ffffff" font-weight="500">deepchem</tspan></text>
+    <text x="572" y="760" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="760" text-anchor="end" class="num-sub">1</text>
+    <text x="752" y="760" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="772" x2="752" y2="772" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 640ms">
+    <text x="28" y="794" class="repo"><tspan fill="#ffffff">jaegertracing/</tspan><tspan fill="#ffffff" font-weight="500">jaeger</tspan></text>
+    <text x="572" y="794" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="794" text-anchor="end" class="num-sub">1</text>
+    <text x="752" y="794" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="806" x2="752" y2="806" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 670ms">
+    <text x="28" y="828" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mpi-operator</tspan></text>
+    <text x="572" y="828" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="828" text-anchor="end" class="num-sub">1</text>
+    <text x="752" y="828" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="840" x2="752" y2="840" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 700ms">
+    <text x="28" y="862" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">sdk</tspan></text>
+    <text x="572" y="862" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="862" text-anchor="end" class="num-sub">1</text>
+    <text x="752" y="862" text-anchor="end" class="num-zero">-</text>
+    <line x1="28" y1="874" x2="752" y2="874" stroke="#21262d" stroke-width="1"/>
+  </g>
+  <g class="row" style="animation-delay: 730ms">
+    <text x="28" y="896" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">testing</tspan></text>
+    <text x="572" y="896" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="896" text-anchor="end" class="num-sub">1</text>
+    <text x="752" y="896" text-anchor="end" class="num-zero">-</text>
     
   </g>
 
   <!-- Footer -->
-  <text x="28" y="696" class="footer">@pratik-naik003 · 17 repositories</text>
-  <text x="752" y="696" text-anchor="end" class="footer">updated 2026-12-20</text>
+  <text x="28" y="934" class="footer">@pratik-naik003 · 24 repositories</text>
+  <text x="752" y="934" text-anchor="end" class="footer">updated 2026-12-20</text>
 </svg>
