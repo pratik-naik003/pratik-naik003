@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">164 merged  /  34 open  /  51 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">164 merged  /  33 open  /  51 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#2e2e2e" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -70,7 +70,7 @@
   <g class="row" style="animation-delay: 190ms">
     <text x="28" y="284" class="repo"><tspan fill="#888888">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">operator</tspan></text>
     <text x="572" y="284" text-anchor="end" class="num-merged">9</text>
-    <text x="657" y="284" text-anchor="end" class="num-sub">4</text>
+    <text x="657" y="284" text-anchor="end" class="num-sub">3</text>
     <text x="752" y="284" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="296" x2="752" y2="296" stroke="#1f1f1f" stroke-width="1"/>
   </g>
@@ -154,5 +154,5 @@
 
   <!-- Footer -->
   <text x="28" y="696" class="footer">@pratik-naik003 · 17 repositories</text>
-  <text x="752" y="696" text-anchor="end" class="footer">updated 2026-12-19</text>
+  <text x="752" y="696" text-anchor="end" class="footer">updated 2026-12-20</text>
 </svg>
