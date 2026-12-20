@@ -157,7 +157,7 @@ def render_svg(
 
         sep = ""
         if idx < len(repos) - 1:
-            sep = f'<line x1="{pad_x}" y1="{y_top + row_h}" x2="{width - pad_x}" y2="{y_top + row_h}" stroke="#1f1f1f" stroke-width="1"/>'
+            sep = f'<line x1="{pad_x}" y1="{y_top + row_h}" x2="{width - pad_x}" y2="{y_top + row_h}" stroke="#21262d" stroke-width="1"/>'
 
         rows_svg.append(
             f"""  <g class="row" style="animation-delay: {delay_ms}ms">
@@ -189,20 +189,20 @@ def render_svg(
     .row {{ opacity: 0; animation: fadeIn 0.35s ease-out forwards; }}
   </style>
 
-  <!-- Single Outer Box with Crisp White Border -->
-  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="8" fill="#0a0a0a" stroke="#ffffff" stroke-width="1.25"/>
+  <!-- Simple Line Box (no fill) -->
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="none" stroke="#484f58" stroke-width="1"/>
 
   <!-- Header -->
   <text x="{pad_x}" y="{header_y}" class="title">Open Source PRs</text>
   <text x="{width - pad_x}" y="{header_y}" text-anchor="end" class="summary">{total_merged} merged  /  {total_open} open  /  {total_reviewed} reviewed</text>
-  <line x1="{pad_x}" y1="{divider1_y}" x2="{width - pad_x}" y2="{divider1_y}" stroke="#2e2e2e" stroke-width="1"/>
+  <line x1="{pad_x}" y1="{divider1_y}" x2="{width - pad_x}" y2="{divider1_y}" stroke="#30363d" stroke-width="1"/>
 
   <!-- Table Column Headers -->
   <text x="{col_repo_x}" y="{col_hdr_y}" class="col-hdr">REPOSITORY</text>
   <text x="{col_merged_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">MERGED</text>
   <text x="{col_open_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">OPEN</text>
   <text x="{col_review_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">REVIEWED</text>
-  <line x1="{pad_x}" y1="{divider2_y}" x2="{width - pad_x}" y2="{divider2_y}" stroke="#2e2e2e" stroke-width="1"/>
+  <line x1="{pad_x}" y1="{divider2_y}" x2="{width - pad_x}" y2="{divider2_y}" stroke="#30363d" stroke-width="1"/>
 
   <!-- Repository Rows -->
 {rows_block}
