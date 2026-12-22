@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">169 merged  /  35 open  /  102 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">172 merged  /  34 open  /  103 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#30363d" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -36,7 +36,7 @@
     <text x="28" y="114" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mcp-server</tspan></text>
     <text x="572" y="114" text-anchor="end" class="num-merged">47</text>
     <text x="657" y="114" text-anchor="end" class="num-sub">6</text>
-    <text x="752" y="114" text-anchor="end" class="num-sub">102</text>
+    <text x="752" y="114" text-anchor="end" class="num-sub">103</text>
     <line x1="28" y1="126" x2="752" y2="126" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 70ms">
@@ -55,7 +55,7 @@
   </g>
   <g class="row" style="animation-delay: 130ms">
     <text x="28" y="216" class="repo"><tspan fill="#ffffff">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">HAMi</tspan></text>
-    <text x="572" y="216" text-anchor="end" class="num-merged">14</text>
+    <text x="572" y="216" text-anchor="end" class="num-merged">15</text>
     <text x="657" y="216" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="216" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="228" x2="752" y2="228" stroke="#21262d" stroke-width="1"/>
@@ -117,77 +117,77 @@
     <line x1="28" y1="500" x2="752" y2="500" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 400ms">
-    <text x="28" y="522" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">semantic-operator</tspan></text>
-    <text x="572" y="522" text-anchor="end" class="num-merged">1</text>
-    <text x="657" y="522" text-anchor="end" class="num-sub">4</text>
+    <text x="28" y="522" class="repo"><tspan fill="#ffffff">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">website</tspan></text>
+    <text x="572" y="522" text-anchor="end" class="num-merged">2</text>
+    <text x="657" y="522" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="522" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="534" x2="752" y2="534" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 430ms">
-    <text x="28" y="556" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">website</tspan></text>
+    <text x="28" y="556" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">semantic-operator</tspan></text>
     <text x="572" y="556" text-anchor="end" class="num-merged">1</text>
-    <text x="657" y="556" text-anchor="end" class="num-sub">1</text>
+    <text x="657" y="556" text-anchor="end" class="num-sub">4</text>
     <text x="752" y="556" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="568" x2="752" y2="568" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 460ms">
-    <text x="28" y="590" class="repo"><tspan fill="#ffffff">sgl-project/</tspan><tspan fill="#ffffff" font-weight="500">sglang</tspan></text>
+    <text x="28" y="590" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">website</tspan></text>
     <text x="572" y="590" text-anchor="end" class="num-merged">1</text>
     <text x="657" y="590" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="590" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="602" x2="752" y2="602" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 490ms">
-    <text x="28" y="624" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">blog</tspan></text>
+    <text x="28" y="624" class="repo"><tspan fill="#ffffff">sgl-project/</tspan><tspan fill="#ffffff" font-weight="500">sglang</tspan></text>
     <text x="572" y="624" text-anchor="end" class="num-merged">1</text>
-    <text x="657" y="624" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="624" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="624" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="636" x2="752" y2="636" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 520ms">
-    <text x="28" y="658" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">internal-acls</tspan></text>
+    <text x="28" y="658" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">blog</tspan></text>
     <text x="572" y="658" text-anchor="end" class="num-merged">1</text>
     <text x="657" y="658" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="658" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="670" x2="752" y2="670" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 550ms">
-    <text x="28" y="692" class="repo"><tspan fill="#ffffff">meshery/</tspan><tspan fill="#ffffff" font-weight="500">meshery</tspan></text>
-    <text x="572" y="692" text-anchor="end" class="num-zero">-</text>
-    <text x="657" y="692" text-anchor="end" class="num-sub">2</text>
+    <text x="28" y="692" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">internal-acls</tspan></text>
+    <text x="572" y="692" text-anchor="end" class="num-merged">1</text>
+    <text x="657" y="692" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="692" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="704" x2="752" y2="704" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 580ms">
-    <text x="28" y="726" class="repo"><tspan fill="#ffffff">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">website</tspan></text>
+    <text x="28" y="726" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">sdk</tspan></text>
     <text x="572" y="726" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="726" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="726" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="738" x2="752" y2="738" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 610ms">
-    <text x="28" y="760" class="repo"><tspan fill="#ffffff">deepchem/</tspan><tspan fill="#ffffff" font-weight="500">deepchem</tspan></text>
+    <text x="28" y="760" class="repo"><tspan fill="#ffffff">meshery/</tspan><tspan fill="#ffffff" font-weight="500">meshery</tspan></text>
     <text x="572" y="760" text-anchor="end" class="num-zero">-</text>
-    <text x="657" y="760" text-anchor="end" class="num-sub">1</text>
+    <text x="657" y="760" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="760" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="772" x2="752" y2="772" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 640ms">
-    <text x="28" y="794" class="repo"><tspan fill="#ffffff">jaegertracing/</tspan><tspan fill="#ffffff" font-weight="500">jaeger</tspan></text>
+    <text x="28" y="794" class="repo"><tspan fill="#ffffff">deepchem/</tspan><tspan fill="#ffffff" font-weight="500">deepchem</tspan></text>
     <text x="572" y="794" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="794" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="794" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="806" x2="752" y2="806" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 670ms">
-    <text x="28" y="828" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mpi-operator</tspan></text>
+    <text x="28" y="828" class="repo"><tspan fill="#ffffff">jaegertracing/</tspan><tspan fill="#ffffff" font-weight="500">jaeger</tspan></text>
     <text x="572" y="828" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="828" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="828" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="840" x2="752" y2="840" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 700ms">
-    <text x="28" y="862" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">sdk</tspan></text>
+    <text x="28" y="862" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mpi-operator</tspan></text>
     <text x="572" y="862" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="862" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="862" text-anchor="end" class="num-zero">-</text>
