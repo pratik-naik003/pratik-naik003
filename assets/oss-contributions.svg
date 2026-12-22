@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">167 merged  /  37 open  /  102 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">169 merged  /  35 open  /  102 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#30363d" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -48,8 +48,8 @@
   </g>
   <g class="row" style="animation-delay: 100ms">
     <text x="28" y="182" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">node-agent</tspan></text>
-    <text x="572" y="182" text-anchor="end" class="num-merged">19</text>
-    <text x="657" y="182" text-anchor="end" class="num-sub">4</text>
+    <text x="572" y="182" text-anchor="end" class="num-merged">20</text>
+    <text x="657" y="182" text-anchor="end" class="num-sub">3</text>
     <text x="752" y="182" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="194" x2="752" y2="194" stroke="#21262d" stroke-width="1"/>
   </g>
@@ -61,16 +61,16 @@
     <line x1="28" y1="228" x2="752" y2="228" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 160ms">
-    <text x="28" y="250" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">kale</tspan></text>
+    <text x="28" y="250" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">operator</tspan></text>
     <text x="572" y="250" text-anchor="end" class="num-merged">10</text>
-    <text x="657" y="250" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="250" text-anchor="end" class="num-sub">3</text>
     <text x="752" y="250" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="262" x2="752" y2="262" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 190ms">
-    <text x="28" y="284" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">operator</tspan></text>
-    <text x="572" y="284" text-anchor="end" class="num-merged">9</text>
-    <text x="657" y="284" text-anchor="end" class="num-sub">4</text>
+    <text x="28" y="284" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">kale</tspan></text>
+    <text x="572" y="284" text-anchor="end" class="num-merged">10</text>
+    <text x="657" y="284" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="284" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="296" x2="752" y2="296" stroke="#21262d" stroke-width="1"/>
   </g>
@@ -210,5 +210,5 @@
 
   <!-- Footer -->
   <text x="28" y="968" class="footer">@pratik-naik003 · 25 repositories</text>
-  <text x="752" y="968" text-anchor="end" class="footer">updated 2026-12-21</text>
+  <text x="752" y="968" text-anchor="end" class="footer">updated 2026-12-22</text>
 </svg>
