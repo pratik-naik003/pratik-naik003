@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">175 merged  /  38 open  /  103 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">178 merged  /  35 open  /  103 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#30363d" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -76,8 +76,8 @@
   </g>
   <g class="row" style="animation-delay: 220ms">
     <text x="28" y="318" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mcp-apache-spark-history-server</tspan></text>
-    <text x="572" y="318" text-anchor="end" class="num-merged">8</text>
-    <text x="657" y="318" text-anchor="end" class="num-sub">3</text>
+    <text x="572" y="318" text-anchor="end" class="num-merged">9</text>
+    <text x="657" y="318" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="318" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="330" x2="752" y2="330" stroke="#21262d" stroke-width="1"/>
   </g>
@@ -138,84 +138,84 @@
     <line x1="28" y1="602" x2="752" y2="602" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 490ms">
-    <text x="28" y="624" class="repo"><tspan fill="#ffffff">sgl-project/</tspan><tspan fill="#ffffff" font-weight="500">sglang</tspan></text>
+    <text x="28" y="624" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">headlamp-plugin</tspan></text>
     <text x="572" y="624" text-anchor="end" class="num-merged">1</text>
     <text x="657" y="624" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="624" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="636" x2="752" y2="636" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 520ms">
-    <text x="28" y="658" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">blog</tspan></text>
+    <text x="28" y="658" class="repo"><tspan fill="#ffffff">sgl-project/</tspan><tspan fill="#ffffff" font-weight="500">sglang</tspan></text>
     <text x="572" y="658" text-anchor="end" class="num-merged">1</text>
-    <text x="657" y="658" text-anchor="end" class="num-zero">-</text>
+    <text x="657" y="658" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="658" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="670" x2="752" y2="670" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 550ms">
-    <text x="28" y="692" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">internal-acls</tspan></text>
+    <text x="28" y="692" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">blog</tspan></text>
     <text x="572" y="692" text-anchor="end" class="num-merged">1</text>
     <text x="657" y="692" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="692" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="704" x2="752" y2="704" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 580ms">
-    <text x="28" y="726" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">sdk</tspan></text>
-    <text x="572" y="726" text-anchor="end" class="num-zero">-</text>
-    <text x="657" y="726" text-anchor="end" class="num-sub">2</text>
+    <text x="28" y="726" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">internal-acls</tspan></text>
+    <text x="572" y="726" text-anchor="end" class="num-merged">1</text>
+    <text x="657" y="726" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="726" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="738" x2="752" y2="738" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 610ms">
-    <text x="28" y="760" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">headlamp-plugin</tspan></text>
-    <text x="572" y="760" text-anchor="end" class="num-zero">-</text>
-    <text x="657" y="760" text-anchor="end" class="num-sub">2</text>
+    <text x="28" y="760" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">regolibrary</tspan></text>
+    <text x="572" y="760" text-anchor="end" class="num-merged">1</text>
+    <text x="657" y="760" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="760" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="772" x2="752" y2="772" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 640ms">
-    <text x="28" y="794" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">storage</tspan></text>
+    <text x="28" y="794" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">sdk</tspan></text>
     <text x="572" y="794" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="794" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="794" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="806" x2="752" y2="806" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 670ms">
-    <text x="28" y="828" class="repo"><tspan fill="#ffffff">meshery/</tspan><tspan fill="#ffffff" font-weight="500">meshery</tspan></text>
+    <text x="28" y="828" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">storage</tspan></text>
     <text x="572" y="828" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="828" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="828" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="840" x2="752" y2="840" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 700ms">
-    <text x="28" y="862" class="repo"><tspan fill="#ffffff">deepchem/</tspan><tspan fill="#ffffff" font-weight="500">deepchem</tspan></text>
+    <text x="28" y="862" class="repo"><tspan fill="#ffffff">meshery/</tspan><tspan fill="#ffffff" font-weight="500">meshery</tspan></text>
     <text x="572" y="862" text-anchor="end" class="num-zero">-</text>
-    <text x="657" y="862" text-anchor="end" class="num-sub">1</text>
+    <text x="657" y="862" text-anchor="end" class="num-sub">2</text>
     <text x="752" y="862" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="874" x2="752" y2="874" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 730ms">
-    <text x="28" y="896" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mpi-operator</tspan></text>
+    <text x="28" y="896" class="repo"><tspan fill="#ffffff">deepchem/</tspan><tspan fill="#ffffff" font-weight="500">deepchem</tspan></text>
     <text x="572" y="896" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="896" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="896" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="908" x2="752" y2="908" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 760ms">
-    <text x="28" y="930" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">testing</tspan></text>
+    <text x="28" y="930" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">mpi-operator</tspan></text>
     <text x="572" y="930" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="930" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="930" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="942" x2="752" y2="942" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 790ms">
-    <text x="28" y="964" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">kubescape.io</tspan></text>
+    <text x="28" y="964" class="repo"><tspan fill="#ffffff">kubeflow/</tspan><tspan fill="#ffffff" font-weight="500">testing</tspan></text>
     <text x="572" y="964" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="964" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="964" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="976" x2="752" y2="976" stroke="#21262d" stroke-width="1"/>
   </g>
   <g class="row" style="animation-delay: 820ms">
-    <text x="28" y="998" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">regolibrary</tspan></text>
+    <text x="28" y="998" class="repo"><tspan fill="#ffffff">kubescape/</tspan><tspan fill="#ffffff" font-weight="500">kubescape.io</tspan></text>
     <text x="572" y="998" text-anchor="end" class="num-zero">-</text>
     <text x="657" y="998" text-anchor="end" class="num-sub">1</text>
     <text x="752" y="998" text-anchor="end" class="num-zero">-</text>
