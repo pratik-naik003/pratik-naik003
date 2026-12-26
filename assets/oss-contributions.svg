@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="title">Open Source PRs</text>
-  <text x="752" y="38" text-anchor="end" class="summary">184 merged  /  35 open  /  136 reviewed</text>
+  <text x="752" y="38" text-anchor="end" class="summary">186 merged  /  33 open  /  136 reviewed</text>
   <line x1="28" y1="56" x2="752" y2="56" stroke="#30363d" stroke-width="1"/>
 
   <!-- Table Column Headers -->
@@ -55,8 +55,8 @@
   </g>
   <g class="row" style="animation-delay: 130ms">
     <text x="28" y="216" class="repo"><tspan fill="#ffffff">Project-HAMi/</tspan><tspan fill="#ffffff" font-weight="500">HAMi</tspan></text>
-    <text x="572" y="216" text-anchor="end" class="num-merged">18</text>
-    <text x="657" y="216" text-anchor="end" class="num-sub">2</text>
+    <text x="572" y="216" text-anchor="end" class="num-merged">20</text>
+    <text x="657" y="216" text-anchor="end" class="num-zero">-</text>
     <text x="752" y="216" text-anchor="end" class="num-zero">-</text>
     <line x1="28" y1="228" x2="752" y2="228" stroke="#21262d" stroke-width="1"/>
   </g>
