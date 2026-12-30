@@ -1,22 +1,24 @@
 ### Open Source Contributions
 
 <!-- OSS_PRS_START -->
-**194 merged** · **34 open** · **136 reviewed** across **29 repositories**
+**197 merged** · **31 open** · **136 reviewed** across **29 repositories**
 
 | Organization | Repositories | Merged | Open | Reviewed |
 |---|---|---:|---:|---:|
-| [kubeflow](https://github.com/kubeflow) | `mcp-server`, `mcp-apache-spark-history-server`, `kale`, `pipelines` (+10) | [88](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Amerged) | [25](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Aopen) | [136](https://github.com/pulls?q=is%3Apr+reviewed-by%3Apratik-naik003+org%3Akubeflow+-author%3Apratik-naik003) |
-| [kubescape](https://github.com/kubescape) | `kubescape`, `node-agent`, `operator`, `cel-admission-library` (+4) | [76](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Amerged) | [5](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Aopen) | - |
+| [kubeflow](https://github.com/kubeflow) | `mcp-server`, `mcp-apache-spark-history-server`, `kale`, `pipelines` (+10) | [90](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Amerged) | [23](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Aopen) | [136](https://github.com/pulls?q=is%3Apr+reviewed-by%3Apratik-naik003+org%3Akubeflow+-author%3Apratik-naik003) |
+| [kubescape](https://github.com/kubescape) | `kubescape`, `node-agent`, `operator`, `cel-admission-library` (+4) | [77](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Amerged) | [4](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Aopen) | - |
 | [Project-HAMi](https://github.com/Project-HAMi) | `HAMi`, `HAMi-core`, `website`, `HAMi-WebUI` | [29](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3AProject-HAMi+is%3Amerged) | [1](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3AProject-HAMi+is%3Aopen) | - |
 | [sgl-project](https://github.com/sgl-project) | `sglang` | [1](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Asgl-project+is%3Amerged) | - | - |
 | [meshery](https://github.com/meshery) | `meshery` | - | [2](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Ameshery+is%3Aopen) | - |
 | [deepchem](https://github.com/deepchem) | `deepchem` | - | [1](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Adeepchem+is%3Aopen) | - |
 
 <details>
-<summary><b>kubeflow (88 merged, 25 open)</b></summary>
+<summary><b>kubeflow (90 merged, 23 open)</b></summary>
 
 | PR | Repo | Title | Status |
 |---|---|---|---|
+| [#14725](https://github.com/kubeflow/pipelines/pull/14725) | `pipelines` | fix: describe the task states KFP actually returns | merged |
+| [#14722](https://github.com/kubeflow/pipelines/pull/14722) | `pipelines` | fix(backend): keep watching a run while it is paused | merged |
 | [#14720](https://github.com/kubeflow/pipelines/pull/14720) | `pipelines` | fix(sdk): only clean up auto-created local workspaces | merged |
 | [#1128](https://github.com/kubeflow/sdk/pull/1128) | `sdk` | chore(deps): support kfp 2.18.x in pipelines extra | merged |
 | [#317](https://github.com/kubeflow/mcp-apache-spark-history-server/pull/317) | `mcp-apache-spark-history-server` | fix(tools): validate negative and non-positive numeric parameters | merged |
@@ -105,8 +107,6 @@
 | [#124](https://github.com/kubeflow/mcp-server/pull/124) | `mcp-server` | fix: correct MCP_TRANSPORT default | merged |
 | [#127](https://github.com/kubeflow/mcp-server/pull/127) | `mcp-server` | fix: correct OpenTelemetry installation command | merged |
 | [#125](https://github.com/kubeflow/mcp-server/pull/125) | `mcp-server` | fix: remove unavailable agent command docs | merged |
-| [#14722](https://github.com/kubeflow/pipelines/pull/14722) | `pipelines` | fix(backend): keep watching a run while it is paused | open |
-| [#14725](https://github.com/kubeflow/pipelines/pull/14725) | `pipelines` | fix: describe the task states KFP actually returns | open |
 | [#16996](https://github.com/kubeflow/pipelines/pull/16996) | `pipelines` | fix(frontend): allow optional run parameters without defaults. Fixes #16995 | open |
 | [#319](https://github.com/kubeflow/mcp-apache-spark-history-server/pull/319) | `mcp-apache-spark-history-server` | feat(tools): add quantiles to list_stages and publish AWS platform_type enum | open |
 | [#424](https://github.com/kubeflow/docs-agent/pull/424) | `docs-agent` | test(mcp): add unit tests for embeddings_client.py | open |
@@ -134,10 +134,11 @@
 </details>
 
 <details>
-<summary><b>kubescape (76 merged, 5 open)</b></summary>
+<summary><b>kubescape (77 merged, 4 open)</b></summary>
 
 | PR | Repo | Title | Status |
 |---|---|---|---|
+| [#255](https://github.com/kubescape/cel-admission-library/pull/255) | `cel-admission-library` | docs: add Contributors section to README | merged |
 | [#1335](https://github.com/kubescape/node-agent/pull/1335) | `node-agent` | fix(healthmanager): stop server when context ends | merged |
 | [#252](https://github.com/kubescape/cel-admission-library/pull/252) | `cel-admission-library` | feat: add CEL policies for C-0090 and C-0091 (migration batch 15) | merged |
 | [#250](https://github.com/kubescape/cel-admission-library/pull/250) | `cel-admission-library` | feat: add CEL policy for C-0239 (migration batch 16) | merged |
@@ -217,7 +218,6 @@
 | [#1337](https://github.com/kubescape/node-agent/pull/1337) | `node-agent` | fix(hostfimsensor): wait for FIM exports on shutdown | open |
 | [#226](https://github.com/kubescape/headlamp-plugin/pull/226) | `headlamp-plugin` | fix(common): persist falsy values in sessionStorage | open |
 | [#222](https://github.com/kubescape/kubescape.io/pull/222) | `kubescape.io` | docs: streamline README.md and add contributors section | open |
-| [#255](https://github.com/kubescape/cel-admission-library/pull/255) | `cel-admission-library` | docs: add Contributors section to README | open |
 | [#672](https://github.com/kubescape/operator/pull/672) | `operator` | test(remediators): cover StatefulSet and DaemonSet workload paths | open |
 
 </details>
