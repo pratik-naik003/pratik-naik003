@@ -2,7 +2,7 @@ name: Update Open Source PR Stats
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,20 +20,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate PR stats SVG
+      - name: Update README PR tables
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python3 scripts/generate_pr_stats.py
 
-      - name: Commit updated SVG if changed
+      - name: Commit updated README if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/oss-contributions.svg
+          git add README.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update open source PR stats"
+          git commit -m "chore: update open source PR table"
           git push

@@ -1,24 +1,56 @@
 #!/usr/bin/env python3
-"""Generate a simple, clean monochrome SVG table of open-source PR contributions and reviews."""
+"""Update README.md with a compact open-source PR summary and collapsible per-org tables."""
 
 from __future__ import annotations
 
-import html
 import json
 import os
+import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
-from collections import Counter
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "pratik-naik003")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-OUTPUT_PATH = Path(os.environ.get("OUTPUT_SVG", "assets/oss-contributions.svg"))
+README_PATH = Path(os.environ.get("README_PATH", "README.md"))
 GRAPHQL_URL = "https://api.github.com/graphql"
 
-SEARCH_QUERY = """
+START_MARKER = "<!-- OSS_PRS_START -->"
+END_MARKER = "<!-- OSS_PRS_END -->"
+MAX_TITLE_LEN = 85
+MAX_REPOS_SHOWN = 4
+
+PR_SEARCH_QUERY = """
+query($q: String!, $cursor: String) {
+  search(query: $q, type: ISSUE, first: 100, after: $cursor) {
+    issueCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ... on PullRequest {
+        number
+        title
+        url
+        state
+        createdAt
+        mergedAt
+        updatedAt
+        repository {
+          nameWithOwner
+        }
+      }
+    }
+  }
+}
+"""
+
+REVIEW_SEARCH_QUERY = """
 query($q: String!, $cursor: String) {
   search(query: $q, type: ISSUE, first: 100, after: $cursor) {
     issueCount
@@ -36,6 +68,24 @@ query($q: String!, $cursor: String) {
   }
 }
 """
+
+
+@dataclass(frozen=True)
+class PullRequest:
+    number: int
+    title: str
+    url: str
+    repo: str
+    status: str  # "merged" or "open"
+    sort_date: str
+
+    @property
+    def org(self) -> str:
+        return self.repo.split("/", 1)[0] if "/" in self.repo else self.repo
+
+    @property
+    def repo_name(self) -> str:
+        return self.repo.split("/", 1)[1] if "/" in self.repo else self.repo
 
 
 def graphql_request(query: str, variables: dict) -> dict:
@@ -64,17 +114,51 @@ def graphql_request(query: str, variables: dict) -> dict:
     return data["data"]
 
 
-def fetch_pr_counts(search_filter: str) -> tuple[int, Counter[str]]:
+def fetch_authored_prs(search_filter: str, status: str) -> tuple[int, list[PullRequest]]:
+    prs: list[PullRequest] = []
+    cursor: str | None = None
+    total = 0
+
+    while True:
+        data = graphql_request(PR_SEARCH_QUERY, {"q": search_filter, "cursor": cursor})
+        search = data["search"]
+        total = search["issueCount"]
+        for node in search["nodes"]:
+            if not node:
+                continue
+            repo = (node.get("repository") or {}).get("nameWithOwner")
+            if not repo:
+                continue
+            sort_date = node.get("mergedAt") or node.get("updatedAt") or node.get("createdAt") or ""
+            prs.append(
+                PullRequest(
+                    number=int(node["number"]),
+                    title=str(node["title"]),
+                    url=str(node["url"]),
+                    repo=str(repo),
+                    status=status,
+                    sort_date=str(sort_date),
+                )
+            )
+        page_info = search["pageInfo"]
+        if not page_info["hasNextPage"]:
+            break
+        cursor = page_info["endCursor"]
+
+    return total, prs
+
+
+def fetch_reviewed_by_repo(search_filter: str) -> tuple[int, Counter[str]]:
     counts: Counter[str] = Counter()
     cursor: str | None = None
     total = 0
 
     while True:
-        data = graphql_request(SEARCH_QUERY, {"q": search_filter, "cursor": cursor})
+        data = graphql_request(REVIEW_SEARCH_QUERY, {"q": search_filter, "cursor": cursor})
         search = data["search"]
         total = search["issueCount"]
         for node in search["nodes"]:
-            repo = (node or {}).get("repository", {}).get("nameWithOwner")
+            repo = ((node or {}).get("repository") or {}).get("nameWithOwner")
             if repo:
                 counts[repo] += 1
         page_info = search["pageInfo"]
@@ -85,134 +169,165 @@ def fetch_pr_counts(search_filter: str) -> tuple[int, Counter[str]]:
     return total, counts
 
 
-def render_svg(
+def sanitize_title(title: str) -> str:
+    clean = re.sub(r"\s+", " ", title).strip()
+    if len(clean) > MAX_TITLE_LEN:
+        clean = clean[: MAX_TITLE_LEN - 3].rstrip() + "..."
+    return clean.replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def search_link(label: str, query: str) -> str:
+    encoded = urllib.parse.quote_plus(query)
+    return f"[{label}](https://github.com/pulls?q={encoded})"
+
+
+def format_repo_list(repo_counts: Counter[str]) -> str:
+    ordered = sorted(repo_counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+    shown = [f"`{name}`" for name, _ in ordered[:MAX_REPOS_SHOWN]]
+    remaining = len(ordered) - len(shown)
+    text = ", ".join(shown)
+    if remaining > 0:
+        text += f" (+{remaining})"
+    return text
+
+
+def render_markdown(
     username: str,
     total_merged: int,
     total_open: int,
     total_reviewed: int,
-    merged_by_repo: Counter[str],
-    open_by_repo: Counter[str],
+    merged_prs: list[PullRequest],
+    open_prs: list[PullRequest],
     reviewed_by_repo: Counter[str],
 ) -> str:
-    all_repos = set(merged_by_repo.keys()) | set(reviewed_by_repo.keys()) | set(open_by_repo.keys())
-    repos = sorted(
-        all_repos,
-        key=lambda r: (
-            -merged_by_repo.get(r, 0),
-            -reviewed_by_repo.get(r, 0),
-            -open_by_repo.get(r, 0),
-            r.lower(),
+    all_repos: set[str] = set(reviewed_by_repo.keys())
+    prs_by_org: dict[str, list[PullRequest]] = defaultdict(list)
+    merged_by_org: Counter[str] = Counter()
+    open_by_org: Counter[str] = Counter()
+    reviewed_by_org: Counter[str] = Counter()
+    repos_by_org: dict[str, Counter[str]] = defaultdict(Counter)
+
+    for pr in merged_prs:
+        all_repos.add(pr.repo)
+        prs_by_org[pr.org].append(pr)
+        merged_by_org[pr.org] += 1
+        repos_by_org[pr.org][pr.repo_name] += 1
+
+    for pr in open_prs:
+        all_repos.add(pr.repo)
+        prs_by_org[pr.org].append(pr)
+        open_by_org[pr.org] += 1
+        repos_by_org[pr.org][pr.repo_name] += 1
+
+    for full_repo, count in reviewed_by_repo.items():
+        org, repo_name = full_repo.split("/", 1) if "/" in full_repo else (full_repo, full_repo)
+        reviewed_by_org[org] += count
+        repos_by_org[org][repo_name] += count
+
+    all_orgs = set(merged_by_org) | set(open_by_org) | set(reviewed_by_org)
+    orgs_sorted = sorted(
+        all_orgs,
+        key=lambda o: (
+            -merged_by_org.get(o, 0),
+            -open_by_org.get(o, 0),
+            -reviewed_by_org.get(o, 0),
+            o.lower(),
         ),
     )
 
-    width = 780
-    pad_x = 28
+    lines: list[str] = [
+        f"**{total_merged} merged** · **{total_open} open** · **{total_reviewed} reviewed** across **{len(all_repos)} repositories**",
+        "",
+        "| Organization | Repositories | Merged | Open | Reviewed |",
+        "|---|---|---:|---:|---:|",
+    ]
 
-    # Column x positions
-    col_repo_x = pad_x
-    col_merged_x = width - pad_x - 180
-    col_open_x = width - pad_x - 95
-    col_review_x = width - pad_x
+    for org in orgs_sorted:
+        m_cnt = merged_by_org.get(org, 0)
+        o_cnt = open_by_org.get(org, 0)
+        r_cnt = reviewed_by_org.get(org, 0)
 
-    header_y = 38
-    divider1_y = 56
-    col_hdr_y = 80
-    divider2_y = 92
-    row_start_y = 92
-    row_h = 34
-
-    table_end_y = row_start_y + len(repos) * row_h
-    footer_y = table_end_y + 26
-    height = footer_y + 18
-
-    updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    rows_svg: list[str] = []
-    for idx, full_name in enumerate(repos):
-        y_top = row_start_y + idx * row_h
-        y_text = y_top + 22
-        delay_ms = 40 + idx * 30
-
-        merged_cnt = merged_by_repo.get(full_name, 0)
-        open_cnt = open_by_repo.get(full_name, 0)
-        review_cnt = reviewed_by_repo.get(full_name, 0)
-
-        if "/" in full_name:
-            owner, name = full_name.split("/", 1)
-            repo_label = (
-                f'<tspan fill="#ffffff">{html.escape(owner)}/</tspan>'
-                f'<tspan fill="#ffffff" font-weight="500">{html.escape(name)}</tspan>'
+        org_link = f"[{org}](https://github.com/{org})"
+        repos_cell = format_repo_list(repos_by_org[org])
+        merged_cell = (
+            search_link(str(m_cnt), f"is:pr author:{username} org:{org} is:merged")
+            if m_cnt > 0
+            else "-"
+        )
+        open_cell = (
+            search_link(str(o_cnt), f"is:pr author:{username} org:{org} is:open")
+            if o_cnt > 0
+            else "-"
+        )
+        reviewed_cell = (
+            search_link(
+                str(r_cnt), f"is:pr reviewed-by:{username} org:{org} -author:{username}"
             )
-        else:
-            repo_label = f'<tspan fill="#ffffff" font-weight="500">{html.escape(full_name)}</tspan>'
-
-        merged_display = str(merged_cnt) if merged_cnt > 0 else "-"
-        merged_class = "num-merged" if merged_cnt > 0 else "num-zero"
-
-        open_display = str(open_cnt) if open_cnt > 0 else "-"
-        open_class = "num-sub" if open_cnt > 0 else "num-zero"
-
-        review_display = str(review_cnt) if review_cnt > 0 else "-"
-        review_class = "num-sub" if review_cnt > 0 else "num-zero"
-
-        sep = ""
-        if idx < len(repos) - 1:
-            sep = f'<line x1="{pad_x}" y1="{y_top + row_h}" x2="{width - pad_x}" y2="{y_top + row_h}" stroke="#21262d" stroke-width="1"/>'
-
-        rows_svg.append(
-            f"""  <g class="row" style="animation-delay: {delay_ms}ms">
-    <text x="{col_repo_x}" y="{y_text}" class="repo">{repo_label}</text>
-    <text x="{col_merged_x}" y="{y_text}" text-anchor="end" class="{merged_class}">{merged_display}</text>
-    <text x="{col_open_x}" y="{y_text}" text-anchor="end" class="{open_class}">{open_display}</text>
-    <text x="{col_review_x}" y="{y_text}" text-anchor="end" class="{review_class}">{review_display}</text>
-    {sep}
-  </g>"""
+            if r_cnt > 0
+            else "-"
+        )
+        lines.append(
+            f"| {org_link} | {repos_cell} | {merged_cell} | {open_cell} | {reviewed_cell} |"
         )
 
-    rows_block = "\n".join(rows_svg)
+    for org in orgs_sorted:
+        org_prs = prs_by_org.get(org, [])
+        if not org_prs:
+            continue
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Open Source Pull Requests for {html.escape(username)}">
-  <style>
-    .title {{ font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .summary {{ font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .col-hdr {{ font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; letter-spacing: 0.8px; }}
-    .repo {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    .num-merged {{ font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .num-sub {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .num-zero {{ font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
-    .footer {{ font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }}
+        merged_list = sorted(
+            [p for p in org_prs if p.status == "merged"],
+            key=lambda p: (p.sort_date, p.number),
+            reverse=True,
+        )
+        open_list = sorted(
+            [p for p in org_prs if p.status == "open"],
+            key=lambda p: (p.sort_date, p.number),
+            reverse=True,
+        )
+        org_prs_sorted = merged_list + open_list
 
-    @keyframes fadeIn {{
-      from {{ opacity: 0; }}
-      to {{ opacity: 1; }}
-    }}
-    .row {{ opacity: 0; animation: fadeIn 0.35s ease-out forwards; }}
-  </style>
+        summary_parts = []
+        if merged_list:
+            summary_parts.append(f"{len(merged_list)} merged")
+        if open_list:
+            summary_parts.append(f"{len(open_list)} open")
+        summary = f"{org} ({', '.join(summary_parts)})"
 
-  <!-- Simple Line Box (no fill) -->
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="none" stroke="#484f58" stroke-width="1"/>
+        lines.extend(
+            [
+                "",
+                "<details>",
+                f"<summary><b>{summary}</b></summary>",
+                "",
+                "| PR | Repo | Title | Status |",
+                "|---|---|---|---|",
+            ]
+        )
+        for pr in org_prs_sorted:
+            lines.append(
+                f"| [#{pr.number}]({pr.url}) | `{pr.repo_name}` | {sanitize_title(pr.title)} | {pr.status} |"
+            )
+        lines.append("")
+        lines.append("</details>")
 
-  <!-- Header -->
-  <text x="{pad_x}" y="{header_y}" class="title">Open Source PRs</text>
-  <text x="{width - pad_x}" y="{header_y}" text-anchor="end" class="summary">{total_merged} merged  /  {total_open} open  /  {total_reviewed} reviewed</text>
-  <line x1="{pad_x}" y1="{divider1_y}" x2="{width - pad_x}" y2="{divider1_y}" stroke="#30363d" stroke-width="1"/>
+    return "\n".join(lines)
 
-  <!-- Table Column Headers -->
-  <text x="{col_repo_x}" y="{col_hdr_y}" class="col-hdr">REPOSITORY</text>
-  <text x="{col_merged_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">MERGED</text>
-  <text x="{col_open_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">OPEN</text>
-  <text x="{col_review_x}" y="{col_hdr_y}" text-anchor="end" class="col-hdr">REVIEWED</text>
-  <line x1="{pad_x}" y1="{divider2_y}" x2="{width - pad_x}" y2="{divider2_y}" stroke="#30363d" stroke-width="1"/>
 
-  <!-- Repository Rows -->
-{rows_block}
+def update_readme(readme_path: Path, generated_block: str) -> None:
+    content = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    replacement = f"{START_MARKER}\n{generated_block}\n{END_MARKER}"
 
-  <!-- Footer -->
-  <text x="{pad_x}" y="{footer_y}" class="footer">@{html.escape(username)} · {len(repos)} repositories</text>
-  <text x="{width - pad_x}" y="{footer_y}" text-anchor="end" class="footer">updated {updated_str}</text>
-</svg>
-"""
-    return svg
+    if START_MARKER in content and END_MARKER in content:
+        pattern = re.compile(
+            re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER),
+            flags=re.DOTALL,
+        )
+        updated = pattern.sub(lambda _: replacement, content, count=1)
+    else:
+        updated = f"### Open Source Contributions\n\n{replacement}\n"
+
+    readme_path.write_text(updated, encoding="utf-8")
 
 
 def main() -> int:
@@ -220,25 +335,24 @@ def main() -> int:
     open_q = f"author:{USERNAME} is:pr is:open -user:{USERNAME}"
     reviewed_q = f"reviewed-by:{USERNAME} is:pr -author:{USERNAME} -user:{USERNAME}"
 
-    total_merged, merged_by_repo = fetch_pr_counts(merged_q)
-    total_open, open_by_repo = fetch_pr_counts(open_q)
-    total_reviewed, reviewed_by_repo = fetch_pr_counts(reviewed_q)
+    total_merged, merged_prs = fetch_authored_prs(merged_q, "merged")
+    total_open, open_prs = fetch_authored_prs(open_q, "open")
+    total_reviewed, reviewed_by_repo = fetch_reviewed_by_repo(reviewed_q)
 
-    svg = render_svg(
+    markdown = render_markdown(
         USERNAME,
         total_merged,
         total_open,
         total_reviewed,
-        merged_by_repo,
-        open_by_repo,
+        merged_prs,
+        open_prs,
         reviewed_by_repo,
     )
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(svg, encoding="utf-8")
+    update_readme(README_PATH, markdown)
 
     print(
-        f"Generated {OUTPUT_PATH}: {total_merged} merged, {total_open} open, "
-        f"{total_reviewed} reviewed across {len(set(merged_by_repo) | set(reviewed_by_repo) | set(open_by_repo))} repos."
+        f"Updated {README_PATH}: {total_merged} merged, {total_open} open, "
+        f"{total_reviewed} reviewed."
     )
     return 0
 
