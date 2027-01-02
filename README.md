@@ -1,12 +1,12 @@
 ### Open Source Contributions
 
 <!-- OSS_PRS_START -->
-**197 merged** · **31 open** · **136 reviewed** across **29 repositories**
+**199 merged** · **29 open** · **136 reviewed** across **29 repositories**
 
 | Organization | Repositories | Merged | Open | Reviewed |
 |---|---|---:|---:|---:|
 | [kubeflow](https://github.com/kubeflow) | `mcp-server`, `mcp-apache-spark-history-server`, `kale`, `pipelines` (+10) | [90](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Amerged) | [23](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubeflow+is%3Aopen) | [136](https://github.com/pulls?q=is%3Apr+reviewed-by%3Apratik-naik003+org%3Akubeflow+-author%3Apratik-naik003) |
-| [kubescape](https://github.com/kubescape) | `kubescape`, `node-agent`, `operator`, `cel-admission-library` (+4) | [77](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Amerged) | [4](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Aopen) | - |
+| [kubescape](https://github.com/kubescape) | `kubescape`, `node-agent`, `operator`, `cel-admission-library` (+4) | [79](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Amerged) | [2](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Akubescape+is%3Aopen) | - |
 | [Project-HAMi](https://github.com/Project-HAMi) | `HAMi`, `HAMi-core`, `website`, `HAMi-WebUI` | [29](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3AProject-HAMi+is%3Amerged) | [1](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3AProject-HAMi+is%3Aopen) | - |
 | [sgl-project](https://github.com/sgl-project) | `sglang` | [1](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Asgl-project+is%3Amerged) | - | - |
 | [meshery](https://github.com/meshery) | `meshery` | - | [2](https://github.com/pulls?q=is%3Apr+author%3Apratik-naik003+org%3Ameshery+is%3Aopen) | - |
@@ -107,9 +107,11 @@
 | [#124](https://github.com/kubeflow/mcp-server/pull/124) | `mcp-server` | fix: correct MCP_TRANSPORT default | merged |
 | [#127](https://github.com/kubeflow/mcp-server/pull/127) | `mcp-server` | fix: correct OpenTelemetry installation command | merged |
 | [#125](https://github.com/kubeflow/mcp-server/pull/125) | `mcp-server` | fix: remove unavailable agent command docs | merged |
+| [#444](https://github.com/kubeflow/mcp-server/pull/444) | `mcp-server` | chore(test): verify a CPU TrainJob reaches completion in E2E | open |
+| [#1094](https://github.com/kubeflow/testing/pull/1094) | `testing` | feat: add reusable contributor-report composite action | open |
+| [#424](https://github.com/kubeflow/docs-agent/pull/424) | `docs-agent` | test(mcp): add unit tests for embeddings_client.py | open |
 | [#16996](https://github.com/kubeflow/pipelines/pull/16996) | `pipelines` | fix(frontend): allow optional run parameters without defaults. Fixes #16995 | open |
 | [#319](https://github.com/kubeflow/mcp-apache-spark-history-server/pull/319) | `mcp-apache-spark-history-server` | feat(tools): add quantiles to list_stages and publish AWS platform_type enum | open |
-| [#424](https://github.com/kubeflow/docs-agent/pull/424) | `docs-agent` | test(mcp): add unit tests for embeddings_client.py | open |
 | [#1001](https://github.com/kubeflow/sdk/pull/1001) | `sdk` | chore(optimizer): add unit tests for OptimizerClient | open |
 | [#420](https://github.com/kubeflow/docs-agent/pull/420) | `docs-agent` | bug(frontend): discard active session on Clear Chat instead of saving it | open |
 | [#422](https://github.com/kubeflow/docs-agent/pull/422) | `docs-agent` | bug(frontend): restore saved persona from localStorage on init | open |
@@ -122,22 +124,22 @@
 | [#898](https://github.com/kubeflow/mpi-operator/pull/898) | `mpi-operator` | docs: add Contributors section to README.md | open |
 | [#4529](https://github.com/kubeflow/trainer/pull/4529) | `trainer` | chore(test): add unit tests for coscheduling handlers and reconciler builders | open |
 | [#456](https://github.com/kubeflow/mcp-server/pull/456) | `mcp-server` | feat(core): trace Kubernetes API calls through urllib3 | open |
-| [#444](https://github.com/kubeflow/mcp-server/pull/444) | `mcp-server` | chore(test): verify a CPU TrainJob reaches completion in E2E | open |
 | [#4360](https://github.com/kubeflow/trainer/pull/4360) | `trainer` | fix: cover cache namespace resolution fallback | open |
 | [#40](https://github.com/kubeflow/semantic-operator/pull/40) | `semantic-operator` | planner: add bounded Boolean filters and null operators | open |
 | [#39](https://github.com/kubeflow/semantic-operator/pull/39) | `semantic-operator` | fix: target time grains explicitly | open |
 | [#38](https://github.com/kubeflow/semantic-operator/pull/38) | `semantic-operator` | fix: Reject unsupported NULLIF guards | open |
 | [#37](https://github.com/kubeflow/semantic-operator/pull/37) | `semantic-operator` | fix: Skip engine credentials for SQL planning | open |
-| [#1094](https://github.com/kubeflow/testing/pull/1094) | `testing` | feat: add reusable contributor-report composite action | open |
 | [#4454](https://github.com/kubeflow/website/pull/4454) | `website` | fix: add Makefile local setup commands | open |
 
 </details>
 
 <details>
-<summary><b>kubescape (77 merged, 4 open)</b></summary>
+<summary><b>kubescape (79 merged, 2 open)</b></summary>
 
 | PR | Repo | Title | Status |
 |---|---|---|---|
+| [#222](https://github.com/kubescape/kubescape.io/pull/222) | `kubescape.io` | docs: streamline README.md and add contributors section | merged |
+| [#1337](https://github.com/kubescape/node-agent/pull/1337) | `node-agent` | fix(hostfimsensor): wait for FIM exports on shutdown | merged |
 | [#255](https://github.com/kubescape/cel-admission-library/pull/255) | `cel-admission-library` | docs: add Contributors section to README | merged |
 | [#1335](https://github.com/kubescape/node-agent/pull/1335) | `node-agent` | fix(healthmanager): stop server when context ends | merged |
 | [#252](https://github.com/kubescape/cel-admission-library/pull/252) | `cel-admission-library` | feat: add CEL policies for C-0090 and C-0091 (migration batch 15) | merged |
@@ -215,10 +217,8 @@
 | [#4461](https://github.com/kubescape/kubescape/pull/4461) | `kubescape` | test: cover deterministic vulnerability finding order | merged |
 | [#4455](https://github.com/kubescape/kubescape/pull/4455) | `kubescape` | fix: apply image scan severity filters | merged |
 | [#4457](https://github.com/kubescape/kubescape/pull/4457) | `kubescape` | test: cover Negligible severity filtering in vulnerability exposure | merged |
-| [#1337](https://github.com/kubescape/node-agent/pull/1337) | `node-agent` | fix(hostfimsensor): wait for FIM exports on shutdown | open |
-| [#226](https://github.com/kubescape/headlamp-plugin/pull/226) | `headlamp-plugin` | fix(common): persist falsy values in sessionStorage | open |
-| [#222](https://github.com/kubescape/kubescape.io/pull/222) | `kubescape.io` | docs: streamline README.md and add contributors section | open |
 | [#672](https://github.com/kubescape/operator/pull/672) | `operator` | test(remediators): cover StatefulSet and DaemonSet workload paths | open |
+| [#226](https://github.com/kubescape/headlamp-plugin/pull/226) | `headlamp-plugin` | fix(common): persist falsy values in sessionStorage | open |
 
 </details>
 
